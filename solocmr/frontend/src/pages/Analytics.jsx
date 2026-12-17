@@ -12,7 +12,7 @@ const Analytics = () => {
     const fetchData = async () => {
       try {
         const token = localStorage.getItem("token");
-        const response = await fetch("http://localhost:5000/api/clients", {
+        const response = await fetch("/api/clients", {
           headers: {
             Authorization: `Bearer ${token}`,
           },

@@ -16,7 +16,7 @@ const NotificationSettings = () => {
     const fetchSettings = async () => {
       try {
         const token = localStorage.getItem("token");
-        const res = await axios.get("http://127.0.0.1:5000/api/notification-settings", {
+        const res = await axios.get("/api/notification-settings", {
           headers: { Authorization: `Bearer ${token}` },
         });
         setPreferences(res.data);
@@ -41,7 +41,7 @@ const NotificationSettings = () => {
     e.preventDefault();
     try {
       const token = localStorage.getItem("token");
-      await axios.put("http://127.0.0.1:5000/api/notification-settings", preferences, {
+      await axios.put("/api/notification-settings", preferences, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setMessage("Preferences updated successfully!");

@@ -11,7 +11,7 @@ const Dashboard = () => {
 
   const fetchClients = async () => {
     try {
-      const res = await axios.get("http://127.0.0.1:5000/api/clients", {
+      const res = await axios.get("/api/clients", {
         headers: { Authorization: `Bearer ${token}` },
       });
       setClients(res.data);
@@ -33,11 +33,11 @@ const Dashboard = () => {
     e.preventDefault();
     try {
       if (editingId) {
-        await axios.put(`http://127.0.0.1:5000/api/client/${editingId}`, form, {
+        await axios.put(`/api/client/${editingId}`, form, {
           headers: { Authorization: `Bearer ${token}` },
         });
       } else {
-        await axios.post("http://127.0.0.1:5000/api/client", form, {
+        await axios.post("/api/client", form, {
           headers: { Authorization: `Bearer ${token}` },
         });
       }
@@ -57,7 +57,7 @@ const Dashboard = () => {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://127.0.0.1:5000/api/client/${id}`, {
+      await axios.delete(`/api/client/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       fetchClients();
